@@ -1,0 +1,136 @@
+// Integração: release-entry e check-catalog numa cópia temporária do repositório.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { checkRepo } from '../lib/validate.mjs'
+
+const SCRIPTS = fileURLToPath(new URL('..', import.meta.url))
+const REAL_ROOT = join(SCRIPTS, '..')
+const defaults = JSON.parse(readFileSync(join(SCRIPTS, 'defaults.json'), 'utf8'))
+
+const root = mkdtempSync(join(tmpdir(), 'pace-plugins-test-'))
+after(() => rmSync(root, { recursive: true, force: true }))
+mkdirSync(join(root, 'scripts'))
+cpSync(join(SCRIPTS, 'defaults.json'), join(root, 'scripts', 'defaults.json'))
+
+const dir = join(root, 'plugins', 'teste')
+const manifest = {
+  manifestVersion: 1,
+  id: 'teste',
+  publisher: 'fulano',
+  name: 'Teste',
+  version: '1.0.0',
+  execution: 'data',
+  description: 'Um tema de teste.',
+  license: 'MIT',
+  contributes: { themes: [{ id: 'teste', title: 'Teste', path: 'themes/teste.json' }] },
+  capabilities: [],
+}
+const theme = { schemaVersion: 1, base: 'light', tokens: { '--bg': '#F2F4F6', '--ink': '#0B1015' } }
+mkdirSync(join(dir, 'themes'), { recursive: true })
+const writeJson = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+writeJson(join(dir, 'pace-plugin.json'), manifest)
+writeJson(join(dir, 'themes', 'teste.json'), theme)
+writeFileSync(join(dir, 'LICENSE'), 'MIT\n')
+writeFileSync(join(dir, 'README.md'), '# Teste\n')
+
+function run(script, args) {
+  try {
+    const stdout = execFileSync(process.execPath, [join(SCRIPTS, script), ...args, '--root', root, '--no-base'], { encoding: 'utf8', stdio: 'pipe' })
+    return { code: 0, out: stdout }
+  } catch (e) {
+    return { code: e.status, out: `${e.stdout}${e.stderr}` }
+  }
+}
+const catalog = () => JSON.parse(readFileSync(join(root, 'pace-catalog.json'), 'utf8'))
+
+test('sem catálogo, o check-catalog falha', () => {
+  const r = run('check-catalog.mjs', [])
+  assert.equal(r.code, 1)
+  assert.match(r.out, /pace-catalog\.json/)
+})
+
+test('release-entry cria a entrada e o check-catalog passa', () => {
+  const r = run('release-entry.mjs', ['plugins/teste'])
+  assert.equal(r.code, 0, r.out)
+  const entry = catalog().plugins[0]
+  assert.equal(entry.id, 'fulano.teste')
+  assert.deepEqual(entry.categories, ['themes', 'community'])
+  assert.equal(entry.releases[0].version, '1.0.0')
+  assert.match(entry.releases[0].contentHash, /^[0-9a-f]{64}$/)
+  assert.deepEqual(entry.releases[0].themePreview[0], { label: 'Teste', base: 'light', background: '#F2F4F6', foreground: '#0B1015', accent: '#007C93', surface: '#FFFFFF' })
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 0, c.out)
+  assert.match(c.out, /tudo certo/)
+})
+
+test('rodar de novo sem mudanças não altera nada', () => {
+  const before = readFileSync(join(root, 'pace-catalog.json'), 'utf8')
+  const r = run('release-entry.mjs', ['plugins/teste'])
+  assert.equal(r.code, 0, r.out)
+  assert.equal(readFileSync(join(root, 'pace-catalog.json'), 'utf8'), before)
+})
+
+test('mudar um tema sem subir a versão faz o check-catalog falhar', () => {
+  writeJson(join(dir, 'themes', 'teste.json'), { ...theme, tokens: { ...theme.tokens, '--bg': '#EEEEEE' } })
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /suba o version/)
+})
+
+test('a versão publicada não pode ser reescrita', () => {
+  // Com a 1.0.0 na base (publicada), o conteúdo novo na mesma versão é recusado.
+  const published = catalog()
+  const result = checkRepo(root, defaults, { published })
+  assert.ok(result.errors.some((e) => e.includes('suba o version')))
+})
+
+test('subir a versão e rodar o release-entry volta a passar, e guarda a anterior', () => {
+  const published = catalog()
+  writeJson(join(dir, 'pace-plugin.json'), { ...manifest, version: '1.1.0' })
+  const r = run('release-entry.mjs', ['plugins/teste'])
+  assert.equal(r.code, 0, r.out)
+  const releases = catalog().plugins[0].releases
+  assert.deepEqual(releases.map((x) => x.version), ['1.0.0', '1.1.0'])
+  assert.deepEqual(releases[0], published.plugins[0].releases[0])
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 0, c.out)
+  assert.deepEqual(checkRepo(root, defaults, { published }).errors, [])
+})
+
+test('mudar uma versão já publicada no catálogo é apanhado', () => {
+  const published = catalog()
+  const changed = catalog()
+  changed.plugins[0].releases[0].name = 'Outro nome'
+  writeJson(join(root, 'pace-catalog.json'), changed)
+  const errors = checkRepo(root, defaults, { published }).errors
+  assert.ok(errors.some((e) => e.includes('1.0.0 já foi publicada e mudou')))
+  writeJson(join(root, 'pace-catalog.json'), published)
+})
+
+test('um arquivo fora do formato na pasta do plugin é recusado', () => {
+  writeFileSync(join(dir, 'tema.css'), 'body{}\n')
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /tema\.css/)
+  rmSync(join(dir, 'tema.css'))
+})
+
+test('um tema sem contraste AA é recusado pelo check-catalog e pelo release-entry', () => {
+  writeJson(join(dir, 'pace-plugin.json'), { ...manifest, version: '1.2.0' })
+  writeJson(join(dir, 'themes', 'teste.json'), { ...theme, tokens: { ...theme.tokens, '--ink3': '#AAAAAA' } })
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /contraste --ink3/)
+  const r = run('release-entry.mjs', ['plugins/teste'])
+  assert.notEqual(r.code, 0)
+})
+
+test('o repositório real passa o check-catalog', () => {
+  const out = execFileSync(process.execPath, [join(SCRIPTS, 'check-catalog.mjs'), '--root', REAL_ROOT, '--no-base'], { encoding: 'utf8' })
+  assert.match(out, /tudo certo/)
+})
