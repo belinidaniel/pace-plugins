@@ -39,6 +39,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "trh.claro-petroleo",
+      "source": {
+        "kind": "git",
+        "path": "plugins/claro-petroleo"
+      },
+      "description": "Fundo claro e limpo, com a barra lateral em petróleo e o ciano da marca nos destaques.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "contentHash": "ef14bab5761c70d23676facc767f0ed8562d538b9c7d7c7074676ced02ed063a",
+          "execution": "data",
+          "name": "Claro petróleo",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Claro petróleo",
+              "base": "light",
+              "background": "#EFF4F5",
+              "foreground": "#0A1F26",
+              "accent": "#007C93",
+              "surface": "#FFFFFF"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Claro petróleo"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
