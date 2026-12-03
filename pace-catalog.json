@@ -113,6 +113,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "trh.escuro-petroleo",
+      "source": {
+        "kind": "git",
+        "path": "plugins/escuro-petroleo"
+      },
+      "description": "O escuro de console com as cores da marca: petróleo, ciano com brilho e um toque de rosa no agente.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "contentHash": "424853072c7406308c89e925671c774e0b01d4a6960528835ce52f526fae6be3",
+          "execution": "data",
+          "name": "Escuro petróleo",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Escuro petróleo",
+              "base": "dark",
+              "background": "#061114",
+              "foreground": "#EAF4F6",
+              "accent": "#00B7D7",
+              "surface": "#0C1A1E"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Escuro petróleo"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
