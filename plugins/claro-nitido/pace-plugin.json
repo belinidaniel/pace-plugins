@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "id": "claro-nitido",
+  "publisher": "trh",
+  "name": "Claro nítido",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "O PACE de hoje, com bordas visíveis, texto mais escuro e o estado na cor.",
+  "license": "MIT",
+  "contributes": {
+    "themes": [
+      {
+        "id": "claro-nitido",
+        "title": "Claro nítido",
+        "path": "themes/claro-nitido.json"
+      }
+    ]
+  },
+  "capabilities": []
+}

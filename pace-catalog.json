@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "name": "PACE Plugins",
+  "owner": "belinidaniel",
+  "plugins": [
+    {
+      "id": "trh.claro-nitido",
+      "source": {
+        "kind": "git",
+        "path": "plugins/claro-nitido"
+      },
+      "description": "O PACE de hoje, com bordas visíveis, texto mais escuro e o estado na cor.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "contentHash": "ca8db4f588f661694c406d180d8a6f9f84f0117445f09060e42ab7843c1b2b6d",
+          "execution": "data",
+          "name": "Claro nítido",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Claro nítido",
+              "base": "light",
+              "background": "#F2F4F6",
+              "foreground": "#0B1015",
+              "accent": "#007C93",
+              "surface": "#FFFFFF"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Claro nítido"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
