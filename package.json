@@ -1,0 +1,16 @@
+{
+  "name": "pace-plugins",
+  "private": true,
+  "description": "Plugins de tema do PACE: só dados, publicados por este catálogo.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-catalog.mjs",
+    "preview": "node scripts/preview.mjs",
+    "release-entry": "node scripts/release-entry.mjs"
+  }
+}
