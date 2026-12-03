@@ -9,9 +9,9 @@ const bad = (token, value, re) => {
   if (re) assert.match(err, re)
 }
 
-test('a lista tem os 39 tokens de hoje e os 19 novos da secção 5', () => {
-  assert.equal(ALL_TOKENS.length, 58)
-  assert.equal(new Set(ALL_TOKENS).size, 58)
+test('a lista tem os 44 tokens de hoje e os 19 novos da secção 5', () => {
+  assert.equal(ALL_TOKENS.length, 63)
+  assert.equal(new Set(ALL_TOKENS).size, 63)
   assert.equal(NEW_TOKENS.length, 19)
 })
 
@@ -57,7 +57,7 @@ test('valores perigosos são recusados antes da gramática', () => {
 
 test('tokens desconhecidos são recusados', () => {
   bad('--font', 'Inter', /não está na lista/)
-  bad('--bubbleCli', '#fff', /não está na lista/)
+  bad('--side-ink3', '#fff', /não está na lista/)
   bad('color', '#fff', /não está na lista/)
   bad('--bg-image', 'none', /não está na lista/)
 })

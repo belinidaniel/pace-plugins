@@ -23,6 +23,11 @@ export const CONTRAST_PAIRS = [
   ['--nav-onInk', '--nav-on', '--side-bg'],
   ['--hlInk', '--hl'],
   ['--ai-btnInk', '--ai-btn'],
+  ['--ink', '--bubbleCli', '--sf'],
+  ['--link', '--bubbleCli', '--sf'],
+  ['--ink', '--bubbleInt', '--sf'],
+  ['--link', '--bubbleInt', '--sf'],
+  ['--violetInk', '--p-lilac', '--sf'],
 ]
 
 /** @typedef {{ r: number, g: number, b: number, a: number }} Rgba */

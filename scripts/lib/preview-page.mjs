@@ -7,15 +7,6 @@ import { fileURLToPath } from 'node:url'
 
 const ASSETS = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets')
 
-/**
- * Cores dos balões da conversa no PACE (globals.css). Não são tokens de tema:
- * ficam iguais em todos os temas da mesma base.
- */
-export const FIXED_TOKENS = {
-  light: { '--bubbleCli': '#E3EAFD', '--bubbleCliBd': '#B9CBF6', '--bubbleInt': '#E9EBEF', '--bubbleIntBd': '#D1D5DB' },
-  dark: { '--bubbleCli': '#152C52', '--bubbleCliBd': '#2B4A80', '--bubbleInt': '#27272D', '--bubbleIntBd': '#3F3F46' },
-}
-
 /** @param {'light' | 'dark'} sidebarBase */
 function logo(sidebarBase) {
   const file = sidebarBase === 'dark' ? 'trh-logo-short-dark-bg.svg' : 'trh-logo-short-light-bg.svg'
@@ -202,7 +193,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.05}
  *   tokens: já com os padrões da base e o tema por cima (valores validados pela gramática)
  */
 export function renderPreview({ title, base, sidebarBase, tokens }) {
-  const vars = Object.entries({ ...FIXED_TOKENS[base], ...tokens })
+  const vars = Object.entries(tokens)
     .map(([k, v]) => `${k}:${v}`)
     .join(';')
   return `<!doctype html>

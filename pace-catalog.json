@@ -37,6 +37,29 @@
               "name": "Claro nítido"
             }
           ]
+        },
+        {
+          "version": "1.1.0",
+          "contentHash": "f4bdb1d2c1a98e2da37d3979175b2ffcd32ff55fdafc728939b18f90f6b2a499",
+          "execution": "data",
+          "name": "Claro nítido",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Claro nítido",
+              "base": "light",
+              "background": "#F2F4F6",
+              "foreground": "#0B1015",
+              "accent": "#007C93",
+              "surface": "#FFFFFF"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Claro nítido"
+            }
+          ]
         }
       ]
     },
@@ -55,6 +78,29 @@
         {
           "version": "1.0.0",
           "contentHash": "ef14bab5761c70d23676facc767f0ed8562d538b9c7d7c7074676ced02ed063a",
+          "execution": "data",
+          "name": "Claro petróleo",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Claro petróleo",
+              "base": "light",
+              "background": "#EFF4F5",
+              "foreground": "#0A1F26",
+              "accent": "#007C93",
+              "surface": "#FFFFFF"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Claro petróleo"
+            }
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "contentHash": "54ae29452935dbc7b113de2a4b1c56f787c41456c9ca5bf470cd447b12e9cc13",
           "execution": "data",
           "name": "Claro petróleo",
           "license": "MIT",
@@ -111,6 +157,29 @@
               "name": "Escuro limão"
             }
           ]
+        },
+        {
+          "version": "1.1.0",
+          "contentHash": "6e2c2b0621b65514edf48b5c03bfb0209292485d34e7cdba01af7de8445fb623",
+          "execution": "data",
+          "name": "Escuro limão",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Escuro limão",
+              "base": "dark",
+              "background": "#0A0B0F",
+              "foreground": "#F1F3F8",
+              "accent": "#C6F432",
+              "surface": "#12141B"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Escuro limão"
+            }
+          ]
         }
       ]
     },
@@ -129,6 +198,29 @@
         {
           "version": "1.0.0",
           "contentHash": "424853072c7406308c89e925671c774e0b01d4a6960528835ce52f526fae6be3",
+          "execution": "data",
+          "name": "Escuro petróleo",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Escuro petróleo",
+              "base": "dark",
+              "background": "#061114",
+              "foreground": "#EAF4F6",
+              "accent": "#00B7D7",
+              "surface": "#0C1A1E"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Escuro petróleo"
+            }
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "contentHash": "2e1353018174109db98d5127405530a88abcc8636a3a6ddaf6c123b7a1a73a88",
           "execution": "data",
           "name": "Escuro petróleo",
           "license": "MIT",
