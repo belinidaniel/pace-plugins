@@ -42,7 +42,7 @@ Como traduzir a inspiração em tokens:
 - Estados: `--teal*` (ok), `--red*` (erro), `--warn` (espera). O `--blue*` muda de tom, mas continua a marcar o que o cliente vê.
 - No escuro, os fundos suaves (`--tealS`, `--redS`, `--blueS`, `--p-*`) ficam melhor em `rgba(...)` com alfa baixo.
 - O que o tema não define vale o padrão do PACE para a base. Não repita valores iguais ao padrão.
-- Os balões do fio do ticket não são temáveis.
+- Os balões do fio do ticket: `--bubbleCli` e `--bubbleCliBd` (lado do cliente, no tom do `--blue`) e `--bubbleInt` e `--bubbleIntBd` (lado interno, neutros). O texto (`--ink` e `--link`) tem de passar de 4.5:1 sobre os dois.
 
 ## 3. Validar
 

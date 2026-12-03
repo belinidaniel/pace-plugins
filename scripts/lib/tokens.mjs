@@ -10,7 +10,9 @@ export const EXISTING_TOKENS = [
   '--btn', '--btnInk', '--link', '--hl', '--hlInk', '--hlSub', '--hlBd',
   // Estados e cores
   '--teal', '--tealS', '--tealInk', '--red', '--redS', '--redInk', '--blue', '--blueFill', '--blueS',
-  '--p-green', '--p-pink', '--p-lilac', '--p-peach', '--warn', '--intBg', '--shadow',
+  '--p-green', '--p-pink', '--p-lilac', '--p-peach', '--warn', '--violetInk', '--intBg', '--shadow',
+  // Balões do fio do ticket
+  '--bubbleCli', '--bubbleCliBd', '--bubbleInt', '--bubbleIntBd',
   // Constantes do cartão destaque
   '--hl-sf', '--hl-bd2', '--hl-body', '--hl-muted', '--hl-red', '--hl-teal', '--dot-ok',
 ]

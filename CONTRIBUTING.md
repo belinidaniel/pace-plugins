@@ -87,7 +87,12 @@ Os valores da coluna «padrão» são os do PACE hoje (`apps/web/app/globals.css
 | `--p-lilac` | etiqueta e avatar lilás | `#F3E8FF` | `rgba(172,75,255,.18)` |
 | `--p-peach` | etiqueta e avatar pêssego | `#FFF4EC` | `rgba(254,110,0,.18)` |
 | `--warn` | prioridade média, em espera, avisos | `#C2410C` | `#FE6E00` |
+| `--violetInk` | texto do estado «merged» (sobre `--p-lilac`) | `#7E22CE` | `#C084FC` |
 | `--intBg` | fundo do que é interno | `#E5E7EB` | `#1F1F23` |
+| `--bubbleCli` | balão do lado do cliente: fundo | `#E3EAFD` | `#152C52` |
+| `--bubbleCliBd` | balão do lado do cliente: borda | `#B9CBF6` | `#2B4A80` |
+| `--bubbleInt` | balão do lado interno: fundo | `#E9EBEF` | `#27272D` |
+| `--bubbleIntBd` | balão do lado interno: borda | `#D1D5DB` | `#3F3F46` |
 | `--shadow` | sombra dos cartões (gramática de sombra) | `0 1px 2px rgba(0,0,0,.03), 0 8px 24px rgba(0,0,0,.04)` | `none` |
 | `--hl-sf` | cartão destaque: superfície | `#18181B` | igual |
 | `--hl-bd2` | cartão destaque: borda | `#27272A` | igual |
@@ -104,9 +109,9 @@ Os valores da coluna «padrão» são os do PACE hoje (`apps/web/app/globals.css
 | `--nav-on` | item ativo do menu | `var(--btn)` | igual |
 | `--nav-onInk` | texto do item ativo | `var(--btnInk)` | igual |
 | `--tab-bar` | traço da aba ativa | `var(--ink)` | igual |
-| `--ai-btn` | botão «Pedir ao agente»: fundo | `var(--hl)` | igual |
-| `--ai-btnInk` | botão «Pedir ao agente»: texto | `var(--hlInk)` | igual |
-| `--ai-btnBd` | botão «Pedir ao agente»: borda | `var(--hlBd)` | igual |
+| `--ai-btn` | botão «Pedir ao agente»: fundo | `var(--sf)` | igual |
+| `--ai-btnInk` | botão «Pedir ao agente»: texto | `var(--ink)` | igual |
+| `--ai-btnBd` | botão «Pedir ao agente»: borda | `var(--bd)` | igual |
 | `--orb-from` | orbe da IA: brilho de baixo | `rgba(52, 61, 182, 0.75)` | igual |
 | `--orb-to` | orbe da IA: cor de fundo | `#050505` | igual |
 | `--card-stripe` | faixa no topo dos cartões do painel | `transparent` | igual |
@@ -115,8 +120,6 @@ Os valores da coluna «padrão» são os do PACE hoje (`apps/web/app/globals.css
 | `--bubble-rule-w` | largura desse traço; o do cliente usa `--blue` (gramática de tamanho) | `0px` | igual |
 | `--glow` | brilho do botão principal e do item ativo | `transparent` | igual |
 | `--bg-dot` | grelha de pontos no fundo | `transparent` | igual |
-
-Os balões do fio do ticket (`--bubbleCli`, `--bubbleCliBd`, `--bubbleInt` e `--bubbleIntBd`) **não** são temáveis: a prévia mostra-os com os valores fixos do produto.
 
 ## Gramática dos valores
 
@@ -153,6 +156,11 @@ O `check-catalog` calcula o contraste WCAG 2.x e pede **AA, 4.5:1**, em cada par
 | `--nav-onInk` | `--nav-on` | `--side-bg` |
 | `--hlInk` | `--hl` | |
 | `--ai-btnInk` | `--ai-btn` | |
+| `--ink` | `--bubbleCli` | `--sf` |
+| `--link` | `--bubbleCli` | `--sf` |
+| `--ink` | `--bubbleInt` | `--sf` |
+| `--link` | `--bubbleInt` | `--sf` |
+| `--violetInk` | `--p-lilac` | `--sf` |
 
 `node scripts/check-catalog.mjs --verbose` mostra a tabela com as razões de todos os temas.
 
