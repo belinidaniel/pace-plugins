@@ -242,6 +242,55 @@
           ]
         }
       ]
+    },
+    {
+      "id": "belinidaniel.jira",
+      "source": {
+        "kind": "git",
+        "path": "plugins/jira"
+      },
+      "description": "Inspirado no Jira, nos modos claro e escuro: superfícies neutras, texto grafite e o azul do Jira nos botões, nos links, na aba e no item ativo do menu.",
+      "categories": [
+        "themes",
+        "community"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "contentHash": "fb3df50b42e01958a765f8b35c29b885c05870aa8600330980c7d45cdfe36028",
+          "execution": "data",
+          "name": "Jira",
+          "license": "MIT",
+          "themePreview": [
+            {
+              "label": "Jira claro",
+              "base": "light",
+              "background": "#F8F8F8",
+              "foreground": "#292A2E",
+              "accent": "#1868DB",
+              "surface": "#FFFFFF"
+            },
+            {
+              "label": "Jira escuro",
+              "base": "dark",
+              "background": "#18191A",
+              "foreground": "#CECFD2",
+              "accent": "#669DF1",
+              "surface": "#1F1F21"
+            }
+          ],
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Jira claro"
+            },
+            {
+              "kind": "themes",
+              "name": "Jira escuro"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
