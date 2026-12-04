@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "screen": "ticket",
+  "cards": [
+    { "id": "agents", "open": true },
+    { "id": "development", "open": true }
+  ],
+  "panel": { "open": true, "tab": "runs", "width": 480 }
+}

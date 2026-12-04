@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "layouts-ticket",
+  "publisher": "trh",
+  "name": "Layouts do ticket",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Três jeitos de arrumar a tela do ticket: conversa primeiro, revisão de agentes e cartões à esquerda.",
+  "license": "MIT",
+  "contributes": {
+    "layouts": [
+      { "id": "conversa-primeiro", "title": "Conversa primeiro", "screen": "ticket", "path": "layouts/conversa-primeiro.json" },
+      { "id": "revisao-de-agentes", "title": "Revisão de agentes", "screen": "ticket", "path": "layouts/revisao-de-agentes.json" },
+      { "id": "cartoes-a-esquerda", "title": "Cartões à esquerda", "screen": "ticket", "path": "layouts/cartoes-a-esquerda.json" }
+    ]
+  },
+  "capabilities": []
+}
