@@ -5,5 +5,5 @@
     { "id": "agents", "open": true },
     { "id": "development", "open": true }
   ],
-  "panel": { "open": true, "tab": "runs", "width": 480 }
+  "panel": { "open": true, "tab": "runs" }
 }

@@ -257,7 +257,7 @@
       "releases": [
         {
           "version": "1.0.0",
-          "contentHash": "402419a548b6e2323974bfe49d0415d3456a90ce1c59c048c13cbe47b6cb47d8",
+          "contentHash": "a3af627f59c24ed10fac7f49f033fd6092a45f3449bd849ece6e61e51f08ca8b",
           "execution": "data",
           "name": "Layouts do ticket",
           "license": "MIT",

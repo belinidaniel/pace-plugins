@@ -9,7 +9,7 @@ Um layout só muda o **estado inicial** da tela: o lado e a largura dos cartões
 | Layout | O que faz |
 |---|---|
 | Conversa primeiro | Abre na aba Conversa, com os cartões a 300 px e o painel fechado. |
-| Revisão de agentes | Painel aberto nas Execuções, com 480 px, e os cartões Agentes e Desenvolvimento primeiro e abertos. |
+| Revisão de agentes | Painel aberto nas Execuções, na largura de sempre, e os cartões Agentes e Desenvolvimento primeiro e abertos. |
 | Cartões à esquerda | A coluna dos cartões passa para a esquerda, com 340 px. |
 
 ## Como usar
