@@ -130,6 +130,108 @@ test('um tema sem contraste AA é recusado pelo check-catalog e pelo release-ent
   assert.notEqual(r.code, 0)
 })
 
+// Plugin de layouts, numa pasta à parte do mesmo repositório temporário.
+const ldir = join(root, 'plugins', 'teste-layouts')
+const lmanifest = {
+  manifestVersion: 1,
+  id: 'teste-layouts',
+  publisher: 'fulano',
+  name: 'Teste de layouts',
+  version: '1.0.0',
+  execution: 'data',
+  description: 'Um layout de teste.',
+  license: 'MIT',
+  contributes: { layouts: [{ id: 'um', title: 'Um', screen: 'ticket', path: 'layouts/um.json' }] },
+  capabilities: [],
+}
+const lfile = { schemaVersion: 1, screen: 'ticket', columns: { cards: 'left', cardsWidth: 340 } }
+
+test('um plugin de layouts: release-entry grava categories layouts, sem themePreview, e o check-catalog passa', () => {
+  // Volta o plugin de tema ao estado publicado e limpa o catálogo dele para isolar o caso.
+  writeJson(join(dir, 'pace-plugin.json'), { ...manifest, version: '1.2.0' })
+  writeJson(join(dir, 'themes', 'teste.json'), theme)
+  assert.equal(run('release-entry.mjs', ['plugins/teste']).code, 0)
+
+  mkdirSync(join(ldir, 'layouts'), { recursive: true })
+  writeJson(join(ldir, 'pace-plugin.json'), lmanifest)
+  writeJson(join(ldir, 'layouts', 'um.json'), lfile)
+  writeFileSync(join(ldir, 'LICENSE'), 'MIT\n')
+  writeFileSync(join(ldir, 'README.md'), '# Teste de layouts\n')
+  const r = run('release-entry.mjs', ['plugins/teste-layouts'])
+  assert.equal(r.code, 0, r.out)
+  const entry = catalog().plugins.find((p) => p.id === 'fulano.teste-layouts')
+  assert.deepEqual(entry.categories, ['layouts', 'community'])
+  assert.equal('themePreview' in entry.releases[0], false)
+  assert.deepEqual(entry.releases[0].contributes, [{ kind: 'layouts', name: 'Um' }])
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 0, c.out)
+  assert.match(c.out, /1 layout\(s\)/)
+})
+
+test('um plugin de layouts oficial recebe a categoria official', () => {
+  const odir = join(root, 'plugins', 'oficial-layouts')
+  mkdirSync(join(odir, 'layouts'), { recursive: true })
+  writeJson(join(odir, 'pace-plugin.json'), { ...lmanifest, id: 'oficial-layouts', publisher: 'trh' })
+  writeJson(join(odir, 'layouts', 'um.json'), lfile)
+  writeFileSync(join(odir, 'LICENSE'), 'MIT\n')
+  writeFileSync(join(odir, 'README.md'), '# Oficial\n')
+  assert.equal(run('release-entry.mjs', ['plugins/oficial-layouts']).code, 0)
+  assert.deepEqual(catalog().plugins.find((p) => p.id === 'trh.oficial-layouts').categories, ['layouts', 'official'])
+  rmSync(odir, { recursive: true })
+  const broken = catalog()
+  broken.plugins = broken.plugins.filter((p) => p.id !== 'trh.oficial-layouts')
+  writeJson(join(root, 'pace-catalog.json'), broken)
+})
+
+test('mudar um layout sem subir a versão faz o check-catalog falhar', () => {
+  writeJson(join(ldir, 'layouts', 'um.json'), { ...lfile, startTab: 'conversation' })
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /suba o version/)
+  writeJson(join(ldir, 'layouts', 'um.json'), lfile)
+})
+
+test('um layout inválido é recusado pelo check-catalog e pelo release-entry', () => {
+  writeJson(join(ldir, 'layouts', 'um.json'), { ...lfile, hiddenCards: ['agents'] })
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /«agents» não pode ser escondido/)
+  assert.notEqual(run('release-entry.mjs', ['plugins/teste-layouts']).code, 0)
+  writeJson(join(ldir, 'layouts', 'um.json'), lfile)
+})
+
+test('um layout que o manifesto não declara, ou uma pasta themes/ num plugin de layouts, é recusado', () => {
+  writeJson(join(ldir, 'layouts', 'extra.json'), lfile)
+  let c = run('check-catalog.mjs', [])
+  assert.match(c.out, /layouts\/extra\.json: não está em contributes\.layouts/)
+  rmSync(join(ldir, 'layouts', 'extra.json'))
+
+  mkdirSync(join(ldir, 'themes'))
+  writeJson(join(ldir, 'themes', 'x.json'), theme)
+  c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /o manifesto não declara contributes\.themes/)
+  rmSync(join(ldir, 'themes'), { recursive: true })
+})
+
+test('o screen do arquivo tem de bater com o do manifesto', () => {
+  writeJson(join(ldir, 'layouts', 'um.json'), { ...lfile, screen: 'kanban' })
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /screen/)
+  writeJson(join(ldir, 'layouts', 'um.json'), lfile)
+})
+
+test('uma versão de layouts com themePreview no catálogo é recusada', () => {
+  const bad = catalog()
+  const entry = bad.plugins.find((p) => p.id === 'fulano.teste-layouts')
+  entry.releases[0].themePreview = []
+  writeJson(join(root, 'pace-catalog.json'), bad)
+  const c = run('check-catalog.mjs', [])
+  assert.equal(c.code, 1)
+  assert.match(c.out, /chave desconhecida «themePreview»/)
+})
+
 test('o repositório real passa o check-catalog', () => {
   const out = execFileSync(process.execPath, [join(SCRIPTS, 'check-catalog.mjs'), '--root', REAL_ROOT, '--no-base'], { encoding: 'utf8' })
   assert.match(out, /tudo certo/)

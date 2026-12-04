@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Escreve ou atualiza a entrada de um plugin no pace-catalog.json: a versão do manifesto,
-// o contentHash, o themePreview (calculado dos tokens) e o contributes.
+// o contentHash, o contributes e, nos temas, o themePreview (calculado dos tokens). Os plugins
+// de layouts levam categories ["layouts", ...] e não levam themePreview.
 //
 // Uso: node scripts/release-entry.mjs <pasta do plugin> [--root <pasta>] [--base <ref> | --no-base]
 //   ex.: node scripts/release-entry.mjs plugins/claro-nitido

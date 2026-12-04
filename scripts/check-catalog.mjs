@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Valida o repositório inteiro: o formato do catálogo, dos manifestos e dos temas,
+// Valida o repositório inteiro: o formato do catálogo, dos manifestos, dos temas e dos layouts,
 // o contentHash de cada versão, o contraste AA e as versões já publicadas.
 //
 // Uso: node scripts/check-catalog.mjs [--verbose] [--root <pasta>] [--base <ref> | --no-base]
@@ -49,7 +49,7 @@ function main() {
     }
   }
 
-  const { errors, plugins, themeCount } = checkRepo(root, defaults, { published })
+  const { errors, plugins, themeCount, layoutCount } = checkRepo(root, defaults, { published })
 
   if (flags['--verbose']) {
     for (const p of plugins) {
@@ -72,7 +72,7 @@ function main() {
     return 1
   }
   const base = published ? `; versões publicadas em ${publishedRef} intactas` : ''
-  console.log(`check-catalog: tudo certo (${plugins.length} plugin(s), ${themeCount} tema(s), contraste AA em todos${base}).`)
+  console.log(`check-catalog: tudo certo (${plugins.length} plugin(s), ${themeCount} tema(s) com contraste AA, ${layoutCount} layout(s)${base}).`)
   return 0
 }
 
