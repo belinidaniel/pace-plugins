@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "jira",
+  "publisher": "belinidaniel",
+  "name": "Jira",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Inspirado no Jira, nos modos claro e escuro: superfícies neutras, texto grafite e o azul do Jira nos botões, nos links, na aba e no item ativo do menu.",
+  "license": "MIT",
+  "contributes": {
+    "themes": [
+      {
+        "id": "jira-claro",
+        "title": "Jira claro",
+        "path": "themes/jira-claro.json"
+      },
+      {
+        "id": "jira-escuro",
+        "title": "Jira escuro",
+        "path": "themes/jira-escuro.json"
+      }
+    ]
+  },
+  "capabilities": []
+}
