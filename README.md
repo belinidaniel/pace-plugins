@@ -1,6 +1,11 @@
 # PACE Plugins
 
-Os temas do PACE, publicados como plugins **só de dados**: cada plugin traz um manifesto e um ou mais temas, que são listas de valores para os tokens de cor do produto. O PACE lê este repositório como um marketplace: o `pace-catalog.json` lista os plugins e as versões, e a aba **Plugins** da aplicação mostra-os para cada pessoa escolher o tema do modo claro e o do modo escuro.
+Os plugins do PACE, publicados **só como dados**. Há duas categorias, e cada plugin é de uma só:
+
+- **Temas**: um manifesto e um ou mais temas, que são listas de valores para os tokens de cor do produto.
+- **Layouts**: um manifesto e um ou mais layouts da tela do ticket (o lado e a largura dos cartões, a aba que abre primeiro e o painel). Um layout muda só o estado inicial da tela: nada que tenha ação sai dela.
+
+O PACE lê este repositório como um marketplace: o `pace-catalog.json` lista os plugins e as versões, e a aba **Plugins** da aplicação mostra-os para cada pessoa escolher o tema do modo claro e o do modo escuro e o layout do ticket.
 
 ## Temas oficiais
 
@@ -11,20 +16,27 @@ Os temas do PACE, publicados como plugins **só de dados**: cada plugin traz um 
 | [Escuro limão](plugins/escuro-limao) | escuro | Escuro de console, com linhas visíveis e verde-limão com brilho nos destaques. |
 | [Escuro petróleo](plugins/escuro-petroleo) | escuro | O escuro de console com as cores da marca: petróleo, ciano com brilho e um toque de rosa no agente. |
 
+## Layouts oficiais
+
+| Plugin | Layouts |
+|---|---|
+| [Layouts do ticket](plugins/layouts-ticket) | Conversa primeiro, Revisão de agentes e Cartões à esquerda. |
+
 ## Criar o seu tema
 
-A skill `criar-tema` (em `.claude/skills/criar-tema/`) faz o caminho inteiro: pergunta o nome, a base e a inspiração, escreve os arquivos, valida o contraste, mostra a prévia e abre o PR. Para fazer à mão, siga o [CONTRIBUTING.md](CONTRIBUTING.md).
+A skill `criar-tema` (em `.claude/skills/criar-tema/`) faz o caminho inteiro: pergunta o nome, a base e a inspiração, escreve os arquivos, valida o contraste, mostra a prévia e abre o PR. Para fazer à mão, e para criar um layout (que a skill ainda não cobre), siga o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Estrutura
 
 ```
 pace-catalog.json                 o catálogo (marketplace)
 plugins/<id>/pace-plugin.json     manifesto
-plugins/<id>/themes/<tema>.json   um arquivo por tema
+plugins/<id>/themes/<tema>.json   um arquivo por tema (plugins de temas)
+plugins/<id>/layouts/<layout>.json  um arquivo por layout (plugins de layouts)
 plugins/<id>/LICENSE
 plugins/<id>/README.md
 plugins/<id>/images/cover.png     a prévia gerada (opcional)
-scripts/check-catalog.mjs         valida tudo: formato, contraste, hashes e versões publicadas
+scripts/check-catalog.mjs         valida tudo: formato, contraste dos temas, hashes e versões publicadas
 scripts/release-entry.mjs         escreve ou atualiza a entrada de um plugin no catálogo
 scripts/preview.mjs               gera a prévia HTML (e o PNG, com o Chrome) de um tema
 scripts/defaults.json             os valores do tema padrão do PACE (claro e escuro)
