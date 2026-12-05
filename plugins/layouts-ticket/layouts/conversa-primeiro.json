@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "screen": "ticket",
+  "columns": { "cardsWidth": 300 },
+  "startTab": "conversation",
+  "panel": { "open": false }
+}

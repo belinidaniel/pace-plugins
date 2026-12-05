@@ -244,6 +244,41 @@
       ]
     },
     {
+      "id": "trh.layouts-ticket",
+      "source": {
+        "kind": "git",
+        "path": "plugins/layouts-ticket"
+      },
+      "description": "Três jeitos de arrumar a tela do ticket: conversa primeiro, revisão de agentes e cartões à esquerda.",
+      "categories": [
+        "layouts",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "contentHash": "a3af627f59c24ed10fac7f49f033fd6092a45f3449bd849ece6e61e51f08ca8b",
+          "execution": "data",
+          "name": "Layouts do ticket",
+          "license": "MIT",
+          "contributes": [
+            {
+              "kind": "layouts",
+              "name": "Conversa primeiro"
+            },
+            {
+              "kind": "layouts",
+              "name": "Revisão de agentes"
+            },
+            {
+              "kind": "layouts",
+              "name": "Cartões à esquerda"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "belinidaniel.jira",
       "source": {
         "kind": "git",

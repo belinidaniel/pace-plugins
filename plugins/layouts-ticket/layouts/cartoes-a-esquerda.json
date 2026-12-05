@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "screen": "ticket",
+  "columns": { "cards": "left", "cardsWidth": 340 }
+}

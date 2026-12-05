@@ -50,3 +50,17 @@ test('hashedPaths: manifesto mais os temas, sem repetidos', () => {
   })
   assert.deepEqual(paths, ['pace-plugin.json', 'themes/a.json', 'themes/b.json'])
 })
+
+test('hashedPaths: num plugin de layouts, o manifesto mais os layouts na ordem do manifesto', () => {
+  const paths = hashedPaths({
+    contributes: { layouts: [{ path: 'layouts/b.json' }, { path: 'layouts/a.json' }, { path: 'layouts/b.json' }] },
+  })
+  assert.deepEqual(paths, ['pace-plugin.json', 'layouts/b.json', 'layouts/a.json'])
+})
+
+test('um layout mudado muda o hash', () => {
+  const manifest = { path: 'pace-plugin.json', bytes: enc('{"id":"x"}\n') }
+  const one = hashFiles([manifest, { path: 'layouts/a.json', bytes: enc('{"startTab":"description"}\n') }])
+  const two = hashFiles([manifest, { path: 'layouts/a.json', bytes: enc('{"startTab":"conversation"}\n') }])
+  assert.notEqual(one, two)
+})

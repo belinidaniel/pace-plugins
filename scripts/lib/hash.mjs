@@ -26,19 +26,21 @@ export function hashFiles(files) {
 }
 
 /**
- * Arquivos que entram no hash: o manifesto e os temas de contributes.themes[].path.
- * @param {{ contributes?: { themes?: { path: string }[] } }} manifest
+ * Arquivos que entram no hash: o manifesto e os arquivos de contributes (os temas ou os layouts,
+ * na ordem do manifesto).
+ * @param {{ contributes?: { themes?: { path: string }[], layouts?: { path: string }[] } }} manifest
  */
 export function hashedPaths(manifest) {
   const paths = ['pace-plugin.json']
   for (const t of manifest.contributes?.themes ?? []) paths.push(t.path)
+  for (const l of manifest.contributes?.layouts ?? []) paths.push(l.path)
   return [...new Set(paths)]
 }
 
 /**
  * contentHash da pasta de um plugin, a partir do manifesto já lido.
  * @param {string} dir pasta do plugin
- * @param {{ contributes?: { themes?: { path: string }[] } }} manifest
+ * @param {{ contributes?: { themes?: { path: string }[], layouts?: { path: string }[] } }} manifest
  */
 export function pluginHash(dir, manifest) {
   return hashFiles(hashedPaths(manifest).map((path) => ({ path, bytes: readFileSync(join(dir, path)) })))
